@@ -1870,3 +1870,6 @@ kbd {
     color: var(--bg-color);
     background: linear-gradient(135deg, var(--main-color), #00d4ff);
 }
+
+/* three featured projects: one row on desktop, two or one on smaller screens */
+.projects-container { grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr)); }

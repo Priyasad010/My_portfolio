@@ -260,6 +260,19 @@ const rideSystemSvg = archSvg(640, 460,
         link('M300 198H360', true) + text(330, 188, 'sync') +
         box(360, 390, 270, 60, 'GitHub Actions CI', ['169 unit tests · signed builds']));
 
+const osuthuruSvg = archSvg(640, 380,
+    'Osuthuru architecture: the browser or installed app talks to a PHP 8.3 web application on Apache. The application uses a MySQL 8 database, a Python FastAPI service for recommendations and sales forecasts with a PHP fallback, the PayHere and Stripe payment gateways, and the Gemini API and email. The Python service reads the database with a read-only user.',
+    ({ box, link, line, text }) =>
+        box(170, 10, 300, 50, 'Browser / installed app', ['PWA · English and Sinhala']) + link('M320 60V92', true) +
+        box(170, 92, 300, 72, 'PHP 8.3 + Apache', ['Bootstrap · vanilla JS · Chart.js', 'shop, admin and verify pages']) +
+        line('M320 164V196') + line('M80 196H560') +
+        link('M80 196V226', true) + link('M240 196V226', true) + link('M400 196V226', true) + link('M560 196V226', true) +
+        box(10, 226, 140, 96, 'MySQL 8', ['orders · stock', 'product batches']) +
+        box(170, 226, 140, 96, 'Python FastAPI', ['recommendations', 'sales forecast']) +
+        box(330, 226, 140, 96, 'Payments', ['PayHere', 'Stripe']) +
+        box(490, 226, 140, 96, 'Services', ['Gemini API', 'SMTP email']) +
+        link('M240 322V350H80V322') + text(160, 370, 'read-only database user'));
+
 /* ---------- Project data + modal ---------- */
 const projects = {
     'smart-class': {
@@ -379,6 +392,57 @@ projects['smart-class'].diagrams = [
     { title: 'Layered attendance validation', svg: smartFlowSvg }
 ];
 projects['rideprofit'].diagrams = [{ title: 'System architecture', svg: rideSystemSvg }];
+
+projects['osuthuru'] = {
+    title: 'Osuthuru',
+    repo: 'Osuthuru',
+    meta: 'Full-Stack E-commerce · Version 2 of a university project · PHP, MySQL, Python',
+    overview: 'Osuthuru is a herbal and Ayurvedic e-commerce platform for Sri Lanka, in English and Sinhala, built around one journey: know your body, find the right herb, verify it is genuine, and buy safely. It is a rebuild (version 2) of an earlier four-member university project.',
+    problem: 'Shoppers buying herbal and Ayurvedic products online need to know what is inside a product, whether it suits them and whether it is genuine, before they pay.',
+    approach: [
+        'PHP 8.3 web application without a framework (PSR-4 classes, routes and templates) on MySQL 8 with numbered database migrations.',
+        'A separate Python 3.12 FastAPI service for recommendations and a 30-day sales forecast, with a time limit and a simpler PHP fallback when it is unavailable.',
+        'A shop assistant that answers only from the shop\'s own data, using the Gemini API on the server side, with usage limits and a fallback when no AI key is set.',
+        'Cash on delivery, bank transfer, PayHere and Stripe behind one payment gateway interface; a PayHere order is marked paid only after the signed server notification arrives.',
+        'Docker setup for development and production, with GitHub Actions running a PHP syntax check, PHPUnit, a fresh install with demo data and pytest.'
+    ],
+    outcome: 'Built through eight planned phases, covered by PHPUnit and pytest tests that run in CI, and published as a live demo on alwaysdata shared hosting (without the Python service, using the PHP fallback).',
+    features: [
+        'Catalogue, cart, delivery fees by district, coupons, order timeline, emails and invoices',
+        'Wishlist and back-in-stock alerts',
+        'Bilingual herb dictionary and health topics with autocomplete, "did you mean" and voice search',
+        'Prakriti (dosha) quiz with product suggestions and safety warnings before payment (safety answers are not stored)',
+        'Product batches with QR labels and a public Genuine / Expired / Recalled verification page',
+        'Admin dashboard, CSV / PDF reports, orders, customers, catalogue, reviews, blog and seasonal picks',
+        'Installable PWA with an offline herb dictionary',
+        'Server-side sessions, email verification and a lock-out after repeated failed sign-ins'
+    ],
+    highlight: ['QR product traceability', 'Every product batch gets QR labels that open a public verification page showing whether the pack is genuine, expired or recalled, with a duplicate warning when one code is scanned from many different places.'],
+    stack: [
+        ['Web application', 'PHP 8.3, Apache, PSR-4 (no framework)'],
+        ['Database', 'MySQL 8'],
+        ['Front end', 'Bootstrap 5.3, vanilla JavaScript, Chart.js'],
+        ['Intelligence', 'Python 3.12, FastAPI'],
+        ['Integrations', 'PayHere, Stripe, Gemini API, SMTP email'],
+        ['DevOps and testing', 'Docker, Caddy, GitHub Actions, PHPUnit, pytest']
+    ],
+    learned: null,
+    links: [['Live demo', 'https://osuthuru.alwaysdata.net', 'bx-link-external']],
+    note: 'Screenshots show demonstration data. Herb, dosha and safety content is educational only and not medical advice.',
+    shotsDir: 'images/projects/osuthuru',
+    shots: ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg'],
+    captions: [
+        'Home page: herbs connected to the products that contain them',
+        'Shop by range and recommended products',
+        'Product catalogue with category filters',
+        'Prakriti (dosha) quiz on a phone',
+        'QR product verification page on a phone',
+        'Admin dashboard with 30-day sales and forecast (demo data)',
+        'Sales reports with CSV and PDF export (demo data)',
+        'Admin tools: orders, stock, batches, quiz and safety data'
+    ],
+    diagrams: [{ title: 'System architecture', svg: osuthuruSvg }]
+};
 
 const modal = $('#project-modal');
 const modalContent = $('#modal-content');
@@ -646,6 +710,7 @@ const paletteItems = [
     { group: 'Go to', label: 'Contact', icon: 'bx-envelope', keys: 'form message hire reach', run: () => goTo('contact') },
     { group: 'Projects', label: 'Smart Class Management System', icon: 'bx-qr-scan', keys: 'smart class attendance react ai thusitha', run: () => openProject('smart-class') },
     { group: 'Projects', label: 'RideProfit', icon: 'bx-car', keys: 'ride profit android kotlin overlay pickme uber', run: () => openProject('rideprofit') },
+    { group: 'Projects', label: 'Osuthuru', icon: 'bx-server', keys: 'herbal ayurvedic shop ecommerce php mysql python', run: () => openProject('osuthuru') },
     { group: 'Actions', label: 'View CV', icon: 'bx-book', keys: 'resume pdf open read', run: () => openUrl(CV_URL) },
     { group: 'Actions', label: 'Download CV', icon: 'bx-download', keys: 'resume pdf save', run: () => {
         const a = document.createElement('a');
