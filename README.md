@@ -34,6 +34,11 @@ The certificate is shown only after step 2. The count on the page updates by its
 ### LinkedIn
 LinkedIn has no free API for reading posts or certificates, so those are added by hand.
 
+## After changing CSS or JavaScript
+
+Run `node scripts/stamp-assets.mjs` before committing. It updates the `?v=` part of the links so
+visitors never get a new page with an old cached script (which can make buttons stop working).
+
 ## Files
 
 | Part | File |
