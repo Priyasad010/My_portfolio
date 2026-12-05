@@ -1873,3 +1873,11 @@ kbd {
 
 /* three featured projects: one row on desktop, two or one on smaller screens */
 .projects-container { grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr)); }
+
+
+/* four featured projects: a tidy 2 x 2 grid on desktop, one column on tablets and phones */
+.projects-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+    .projects-container { grid-template-columns: minmax(0, 1fr); }
+}

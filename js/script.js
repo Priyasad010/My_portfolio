@@ -273,6 +273,21 @@ const osuthuruSvg = archSvg(640, 380,
         box(490, 226, 140, 96, 'Services', ['Gemini API', 'SMTP email']) +
         link('M240 322V350H80V322') + text(160, 370, 'read-only database user'));
 
+const jobTargetingSvg = archSvg(640, 450,
+    'Job-Targeting Framework architecture: a visitor uses a Next.js application hosted on Vercel. The application reads portfolio records from PostgreSQL with pgvector through Prisma. For the matcher and the Ask page, the closest records are found by vector search and sent to an AI model (Gemini or Claude). The model output goes through an answer check that removes any sentence whose cited records do not show its skills or numbers, and the server works out the score. Approved text becomes a PDF CV and cover letter. GitHub Actions runs unit, browser, accessibility and Lighthouse checks.',
+    ({ box, link, line, text }) =>
+        box(170, 10, 300, 50, 'Visitor / recruiter', ['browser · light and dark theme']) + link('M320 60V92', true) +
+        box(170, 92, 300, 72, 'Next.js 16 application', ['React 19 · TypeScript · Tailwind CSS', 'hosted on Vercel']) +
+        line('M320 164V196') + line('M104 196H536') +
+        link('M104 196V228', true) + link('M320 196V228', true) + link('M536 196V228', true) +
+        box(11, 228, 186, 100, 'PostgreSQL + pgvector', ['Prisma ORM · Neon', 'projects · courses · work', 'records + embeddings']) +
+        box(227, 228, 186, 100, 'Answer check', ['every sentence cites', 'skills and numbers match', 'server sets the score']) +
+        box(443, 228, 186, 100, 'AI model', ['Gemini or Claude', 'drafts CV points, answers', 'output checked by Zod']) +
+        link('M443 278H413') +
+        link('M320 328V360') +
+        box(227, 360, 186, 60, 'PDF export', ['CV and cover letter']) +
+        box(443, 360, 186, 60, 'GitHub Actions CI', ['tests · a11y · Lighthouse']));
+
 /* ---------- Project data + modal ---------- */
 const projects = {
     'smart-class': {
@@ -396,8 +411,8 @@ projects['rideprofit'].diagrams = [{ title: 'System architecture', svg: rideSyst
 projects['osuthuru'] = {
     title: 'Osuthuru',
     repo: 'Osuthuru',
-    meta: 'Full-Stack E-commerce · Version 2 of a university project · PHP, MySQL, Python',
-    overview: 'Osuthuru is a herbal and Ayurvedic e-commerce platform for Sri Lanka, in English and Sinhala, built around one journey: know your body, find the right herb, verify it is genuine, and buy safely. It is a rebuild (version 2) of an earlier four-member university project.',
+    meta: 'Personal Full-Stack Project · Rebuilt alone from a four-member university project · PHP, MySQL, Python',
+    overview: 'Osuthuru is a herbal and Ayurvedic e-commerce platform for Sri Lanka, in English and Sinhala, built around one journey: know your body, find the right herb, verify it is genuine, and buy safely. I rebuilt it alone, as version 2 of an earlier four-member university project.',
     problem: 'Shoppers buying herbal and Ayurvedic products online need to know what is inside a product, whether it suits them and whether it is genuine, before they pay.',
     approach: [
         'PHP 8.3 web application without a framework (PSR-4 classes, routes and templates) on MySQL 8 with numbered database migrations.',
@@ -442,6 +457,61 @@ projects['osuthuru'] = {
         'Admin tools: orders, stock, batches, quiz and safety data'
     ],
     diagrams: [{ title: 'System architecture', svg: osuthuruSvg }]
+};
+
+projects['job-targeting'] = {
+    title: 'Job-Targeting Career & Proof-of-Work Framework',
+    repo: 'job-targeting-framework',
+    meta: 'Personal Full-Stack + AI Project · Next.js, PostgreSQL (pgvector), Gemini / Claude',
+    overview: 'A developer portfolio that adapts to target roles and writes CVs and cover letters grounded only in verified database records. A visitor can pick a role, see which project or course proves each skill, ask questions about my work and view a recorded job-match example, and every AI-written sentence is checked by code before it is shown.',
+    problem: 'AI tools that write CVs and cover letters tend to invent skills, numbers and employers, and a portfolio that claims things nobody can check is not proof of work.',
+    approach: [
+        'Every project, skill, course and job is a database record. The site, the printable CV and the AI all read the same records, so nothing is listed without evidence behind it.',
+        'A job description is matched to the closest records with pgvector similarity search, and the AI model must cite record ids for every claim it makes.',
+        'A server-side gate removes any sentence whose cited records do not contain its skills or numbers. The match score is worked out by the server, never taken from the model, and a requirement with no evidence is reported as "not shown in my records".',
+        'The public "Ask a question" page uses the same gate. For group projects it sees only my own part, so it cannot claim the team\'s work as mine, and question text is never stored.',
+        'The checker itself is tested: forged answers (unknown ids, invented skills or numbers) and 24 real questions run through the real pipeline, with the results and the known limits published on a Quality page.'
+    ],
+    outcome: 'Live on Vercel with a Neon database. All 24 evaluation questions passed (11 answered from the records, 13 correctly declined or blocked, including prompt-injection and off-topic ones), all 13 forged answers are removed, and CI runs unit tests, browser tests, accessibility scans and Lighthouse on every push.',
+    features: [
+        'Work page: profile, proof numbers counted from the records, a role picker (devops, backend, full-stack) and a project timeline',
+        'Evidence matrix: each skill listed next to the projects, work and courses that prove it',
+        'Project pages with architecture diagrams and a "My part" section for group work',
+        'Printable CV generated from the records (without email or phone)',
+        'Private job matcher: match score, CV points and a cover letter as PDF (access code, hourly and length limits)',
+        'Public "Ask a question" page: every answer names its records, with per-visitor and daily limits and 24-hour answer reuse',
+        'Quality page: forged-answer tests, real-question results and what the check does not catch',
+        'Ctrl+K command palette, light and dark theme with a WCAG contrast test, and an axe accessibility scan of every page in both themes',
+        'Privacy-friendly: cookie-free page-view analytics and no stored question text'
+    ],
+    highlight: ['Zero-hallucination gate', 'Every AI-written sentence must cite records, and code (not the model) checks that the cited records really contain its skills and numbers. Sentences that fail are removed, and the checker is itself tested with forged answers.'],
+    stack: [
+        ['Web application', 'Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4'],
+        ['Database', 'PostgreSQL 16 with pgvector, Prisma ORM'],
+        ['AI', 'Gemini API or Anthropic Claude, Gemini / OpenAI embeddings, Zod validation'],
+        ['PDF', '@react-pdf/renderer'],
+        ['Testing and quality', 'Vitest, Playwright, axe-core, Lighthouse CI, ESLint, Prettier'],
+        ['DevOps', 'Docker, GitHub Actions, Vercel, Neon, Vercel Web Analytics']
+    ],
+    learned: null,
+    links: [
+        ['Live site', 'https://job-targeting-framework.vercel.app', 'bx-link-external'],
+        ['Source code on GitHub', 'https://github.com/Priyasad010/job-targeting-framework', 'bxl-github']
+    ],
+    note: 'The live matcher is private (access code) because every run uses limited AI quota; the public site shows a recorded example from a real run.',
+    shotsDir: 'images/projects/job-targeting',
+    shots: ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg'],
+    captions: [
+        'Home page: profile, role picker and proof numbers counted from the records',
+        'Role picker and the evidence matrix: each skill next to what proves it',
+        'Matcher demo: the match score is worked out by the server (recorded from a real run)',
+        'Each job requirement marked Met, Partly met or Not shown in my records',
+        'Ask a question: answers name the records they come from',
+        'Quality page: forged answers tested against the checker (13 of 13 removed)',
+        'Real questions run through the live pipeline, each answer with its source',
+        'Project page with a "My part" section for group work'
+    ],
+    diagrams: [{ title: 'System architecture', svg: jobTargetingSvg }]
 };
 
 const modal = $('#project-modal');
@@ -711,6 +781,7 @@ const paletteItems = [
     { group: 'Projects', label: 'Smart Class Management System', icon: 'bx-qr-scan', keys: 'smart class attendance react ai thusitha', run: () => openProject('smart-class') },
     { group: 'Projects', label: 'RideProfit', icon: 'bx-car', keys: 'ride profit android kotlin overlay pickme uber', run: () => openProject('rideprofit') },
     { group: 'Projects', label: 'Osuthuru', icon: 'bx-server', keys: 'herbal ayurvedic shop ecommerce php mysql python', run: () => openProject('osuthuru') },
+    { group: 'Projects', label: 'Job-Targeting Framework', icon: 'bx-sitemap', keys: 'job targeting framework ai matcher cv cover letter nextjs pgvector proof of work', run: () => openProject('job-targeting') },
     { group: 'Actions', label: 'View CV', icon: 'bx-book', keys: 'resume pdf open read', run: () => openUrl(CV_URL) },
     { group: 'Actions', label: 'Download CV', icon: 'bx-download', keys: 'resume pdf save', run: () => {
         const a = document.createElement('a');
