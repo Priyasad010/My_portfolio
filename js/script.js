@@ -246,7 +246,7 @@ const smartFlowSvg = archSvg(640, 330,
         box(410, 240, 220, 70, 'Counts differ', ['face verification runs', '(dlib · MediaPipe)']));
 
 const rideSystemSvg = archSvg(640, 460,
-    'RideProfit architecture: on the driver phone an accessibility service reads a ride request from the PickMe or Uber app, a profit engine uses commission, fuel and running cost, and an overlay card shows a green, amber or red rating. History is kept in a Room database. The app syncs with a Node.js API on Vercel that uses PostgreSQL on Neon. A Next.js admin dashboard uses the same API. GitHub Actions runs the tests.',
+    'FareLens architecture: on the driver phone an accessibility service reads a ride request from the PickMe or Uber app, a profit engine uses commission, fuel and running cost, and an overlay card shows a green, amber or red rating. History is kept in a Room database. The app syncs with a Node.js API on Vercel that uses PostgreSQL on Neon. A Next.js admin dashboard uses the same API. GitHub Actions runs the tests.',
     ({ box, link, text, group }) =>
         group(10, 10, 290, 440) + text(24, 34, "Driver's phone: Android app", 'arch-gt') + text(24, 52, 'Kotlin · Jetpack Compose', 'arch-gs') +
         box(25, 68, 260, 50, 'PickMe / Uber driver app', ['ride request on screen']) + link('M155 118V146') +
@@ -258,7 +258,7 @@ const rideSystemSvg = archSvg(640, 460,
         box(360, 146, 270, 104, 'Node.js API', ['Express · TypeScript · Prisma', 'accounts (JWT) · Free / Pro plan', 'billing ledger · fuel prices', 'hosted on Vercel']) +
         link('M495 250V300', true) + box(360, 300, 270, 56, 'PostgreSQL', ['hosted on Neon']) +
         link('M300 198H360', true) + text(330, 188, 'sync') +
-        box(360, 390, 270, 60, 'GitHub Actions CI', ['169 unit tests · signed builds']));
+        box(360, 390, 270, 60, 'GitHub Actions CI', ['232 tests · signed builds']));
 
 const osuthuruSvg = archSvg(640, 380,
     'Osuthuru architecture: the browser or installed app talks to a PHP 8.3 web application on Apache. The application uses a MySQL 8 database, a Python FastAPI service for recommendations and sales forecasts with a PHP fallback, the PayHere and Stripe payment gateways, and the Gemini API and email. The Python service reads the database with a read-only user.',
@@ -347,9 +347,9 @@ const projects = {
         ]
     },
     'rideprofit': {
-        title: 'RideProfit',
+        title: 'FareLens',
         meta: 'Personal Full-Stack Project · Android app + API + Admin dashboard',
-        overview: 'RideProfit helps ride-hailing drivers in Sri Lanka decide in a second whether a request is worth taking. A floating card appears over the ride-hailing driver app and rates the ride green, amber or red, using the driver\'s own commission, fuel price and vehicle running cost. Built end to end: Android app, API, admin dashboard and a bank-transfer billing system, in English, Sinhala and Tamil. Built and unit-tested; currently in testing.',
+        overview: 'FareLens helps ride-hailing drivers in Sri Lanka decide in a second whether a request is worth taking. A floating card appears over the ride-hailing driver app and rates the ride green, amber or red, using the driver\'s own commission, fuel price and vehicle running cost. Built end to end: Android app, API, admin dashboard and a bank-transfer billing system, in English, Sinhala and Tamil. Built and unit-tested; currently in testing.',
         features: [
             'Accessibility-service screen reader and overlay card (Kotlin, Jetpack Compose)',
             'Room database with migrations, spoken and vibration alerts',
@@ -358,7 +358,7 @@ const projects = {
             'Free and Pro plans: the server decides who is Pro, the app caches the answer so it works offline',
             'Backend with driver accounts, JWT auth, billing ledger with void support, fuel price sync and app update policy',
             'Admin dashboard for payments, drivers and analytics in three languages',
-            '169 unit tests, GitHub Actions CI, signed release builds with R8, privacy policy page and in-app permission disclosure'
+            '181 Android and 51 backend tests, GitHub Actions CI (with a real Postgres), uptime monitoring, signed release builds with R8, privacy policy page and in-app permission disclosure'
         ],
         highlight: null,
         challenges: [
@@ -382,8 +382,11 @@ const projects = {
             'A bank-transfer billing flow with a ledger that supports voiding entries, plus an admin dashboard for payments, drivers and analytics.',
             'A full English, Sinhala and Tamil interface in the app and the dashboard.'
         ],
-        outcome: 'Built end to end and unit-tested with 169 tests, GitHub Actions CI and signed release builds. Currently in testing.',
+        outcome: 'Built end to end and tested with 181 Android and 51 backend tests, GitHub Actions CI, uptime monitoring and signed release builds. Currently in testing.',
         links: [
+            ['Source code on GitHub', 'https://github.com/Priyasad010/Farelens', 'bxl-github'],
+            ['Architecture', 'https://github.com/Priyasad010/Farelens/blob/main/docs/ARCHITECTURE.md', 'bx-link-external'],
+            ['API status', 'https://stats.uptimerobot.com/O792DTRmfI', 'bx-link-external'],
             ['Privacy Policy', 'https://rideprofit-api.vercel.app/privacy?lang=en', 'bx-link-external'],
             ['Download APK', 'https://rideprofit-api.vercel.app/downloads/rideprofit.apk', 'bxl-android']
         ],
@@ -779,7 +782,7 @@ const paletteItems = [
     { group: 'Go to', label: 'Certificates', icon: 'bx-award', keys: 'courses certifications workshops', run: () => goTo('certificates') },
     { group: 'Go to', label: 'Contact', icon: 'bx-envelope', keys: 'form message hire reach', run: () => goTo('contact') },
     { group: 'Projects', label: 'Smart Class Management System', icon: 'bx-qr-scan', keys: 'smart class attendance react ai thusitha', run: () => openProject('smart-class') },
-    { group: 'Projects', label: 'RideProfit', icon: 'bx-car', keys: 'ride profit android kotlin overlay pickme uber', run: () => openProject('rideprofit') },
+    { group: 'Projects', label: 'FareLens', icon: 'bx-car', keys: 'farelens ride profit android kotlin overlay pickme uber', run: () => openProject('rideprofit') },
     { group: 'Projects', label: 'Osuthuru', icon: 'bx-server', keys: 'herbal ayurvedic shop ecommerce php mysql python', run: () => openProject('osuthuru') },
     { group: 'Projects', label: 'Job-Targeting Framework', icon: 'bx-sitemap', keys: 'job targeting framework ai matcher cv cover letter nextjs pgvector proof of work', run: () => openProject('job-targeting') },
     { group: 'Actions', label: 'View CV', icon: 'bx-book', keys: 'resume pdf open read', run: () => openUrl(CV_URL) },
