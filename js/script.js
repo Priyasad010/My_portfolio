@@ -422,9 +422,10 @@ projects['osuthuru'] = {
         'A separate Python 3.12 FastAPI service for recommendations and a 30-day sales forecast, with a time limit and a simpler PHP fallback when it is unavailable.',
         'A shop assistant that answers only from the shop\'s own data, using the Gemini API on the server side, with usage limits and a fallback when no AI key is set.',
         'Cash on delivery, bank transfer, PayHere and Stripe behind one payment gateway interface; a PayHere order is marked paid only after the signed server notification arrives.',
-        'Docker setup for development and production, with GitHub Actions running a PHP syntax check, PHPUnit, a fresh install with demo data and pytest.'
+        'Docker setup for development and production, with GitHub Actions running a PHP syntax check, PHPUnit (231 tests), a fresh install with demo data, pytest (24 tests) and Playwright browser tests of checkout, the safety checker, the admin area and QR verification.',
+        'Operations written down: a one-page design note, written test cases, backup and restore scripts (the restore was tested on the development stack) and a runbook for deploy, rollback and common failures.'
     ],
-    outcome: 'Built through eight planned phases, covered by PHPUnit and pytest tests that run in CI, and published as a live demo on alwaysdata shared hosting (without the Python service, using the PHP fallback).',
+    outcome: 'Built through eight planned phases, covered by PHPUnit, pytest and Playwright tests that run in CI, and published as a live demo on alwaysdata shared hosting (without the Python service, using the PHP fallback). The live demo offers cash on delivery and bank transfer; PayHere runs in sandbox mode on a development machine because PayHere does not accept subdomains of free hosts.',
     features: [
         'Catalogue, cart, delivery fees by district, coupons, order timeline, emails and invoices',
         'Wishlist and back-in-stock alerts',
@@ -441,11 +442,16 @@ projects['osuthuru'] = {
         ['Database', 'MySQL 8'],
         ['Front end', 'Bootstrap 5.3, vanilla JavaScript, Chart.js'],
         ['Intelligence', 'Python 3.12, FastAPI'],
-        ['Integrations', 'PayHere, Stripe, Gemini API, SMTP email'],
-        ['DevOps and testing', 'Docker, Caddy, GitHub Actions, PHPUnit, pytest']
+        ['Integrations', 'PayHere (sandbox), Stripe, Gemini API, SMTP email'],
+        ['DevOps and testing', 'Docker, Caddy, GitHub Actions, PHPUnit, pytest, Playwright']
     ],
     learned: null,
-    links: [['Live demo', 'https://osuthuru.alwaysdata.net', 'bx-link-external']],
+    links: [
+        ['Live demo', 'https://osuthuru.alwaysdata.net', 'bx-link-external'],
+        ['Source code on GitHub', 'https://github.com/Priyasad010/Osuthuru', 'bxl-github'],
+        ['Design note', 'https://github.com/Priyasad010/Osuthuru/blob/main/docs/DESIGN.md', 'bx-link-external'],
+        ['Test cases', 'https://github.com/Priyasad010/Osuthuru/blob/main/docs/qa/TEST_CASES.md', 'bx-link-external']
+    ],
     note: 'Screenshots show demonstration data. Herb, dosha and safety content is educational only and not medical advice.',
     shotsDir: 'images/projects/osuthuru',
     shots: ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg'],
