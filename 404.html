@@ -8,55 +8,61 @@
     <title>Page not found - Lasitha Priyasad</title>
     <meta name="theme-color" content="#081b29">
 
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('theme');
-                if (t) document.documentElement.setAttribute('data-theme', t);
-            } catch (e) {}
-        })();
-    </script>
-
-    <!-- GitHub Pages serves this file for any missing URL, so assets use absolute paths -->
-    <link rel="preload" href="/My_portfolio/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/My_portfolio/css/style.css?v=f4c2d5a2">
+    <!-- Self-contained on purpose: this page is shown for any missing address, on GitHub Pages
+         (site under /My_portfolio/) and on Vercel (site at /), so it must not depend on file paths. -->
     <style>
-        .nf {
+        :root { --bg: #081b29; --text: #ededed; --main: #00abf0; --glow: rgba(0, 171, 240, .25); }
+        :root[data-theme="light"] { --bg: #f4f8fb; --text: #14222e; --main: #0086c3; --glow: rgba(0, 134, 195, .2); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 1.6rem;
-            padding: 4rem 2rem;
+            gap: 1rem;
+            padding: 2.5rem 1.25rem;
             text-align: center;
-            background: var(--bg-color);
+            background: var(--bg);
+            color: var(--text);
+            font-family: Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
-
-        .nf .code {
-            font-size: 14rem;
-            font-weight: 700;
-            line-height: 1;
-            color: var(--main-color);
-            text-shadow: 0 0 4rem var(--glow);
+        .code { font-size: clamp(6rem, 22vw, 8.75rem); font-weight: 700; line-height: 1; color: var(--main); text-shadow: 0 0 2.5rem var(--glow); }
+        h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+        p { max-width: 29rem; line-height: 1.6; opacity: .85; }
+        a {
+            margin-top: 1rem;
+            padding: .9rem 2.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: .06rem;
+            color: var(--bg);
+            background: var(--main);
+            border-radius: .5rem;
         }
-
-        .nf h1 { font-size: 3.2rem; }
-        .nf p { font-size: 1.7rem; max-width: 46rem; opacity: .85; }
-        .nf .btn-box { margin-top: 1.6rem; max-width: 26rem; }
-        @media (max-width: 600px) { .nf .code { font-size: 10rem; } .nf h1 { font-size: 2.4rem; } }
+        a:hover, a:focus-visible { box-shadow: 0 .6rem 1.4rem var(--glow); }
     </style>
 </head>
 
 <body>
-    <main class="nf">
-        <div class="code" aria-hidden="true">404</div>
-        <h1>This page could not be found</h1>
-        <p>The link may be broken or the page may have moved. You can head back to the portfolio.</p>
-        <div class="btn-box">
-            <a href="/My_portfolio/" class="btn">Back to portfolio</a>
-        </div>
-    </main>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>This page could not be found</h1>
+    <p>The link may be broken or the page may have moved. You can head back to the portfolio.</p>
+    <a id="home" href="/">Back to portfolio</a>
+
+    <script>
+        (function () {
+            // GitHub Pages serves the site from a sub-folder; other hosts serve it from the root.
+            if (location.hostname.endsWith('.github.io')) {
+                document.getElementById('home').href = '/My_portfolio/';
+            }
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme) document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
 </body>
 
 </html>
